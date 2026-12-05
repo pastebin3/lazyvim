@@ -1,12 +1,28 @@
 return {
-  "inhesrom/remote-ssh.nvim",
-  branch = "master",
+  "nosduco/remote-sshfs.nvim",
   dependencies = {
-    "nvim-telescope/telescope.nvim",
+    "folke/snacks.nvim",
     "nvim-lua/plenary.nvim",
-    "neovim/nvim-lspconfig",
   },
-  config = function()
-    require("remote-ssh").setup({})
-  end,
+  keys = {
+    {
+      "<leader>fs",
+      "<cmd>RemoteSSHFSConnect<cr>",
+      desc = "SSHFS: Connect",
+    },
+    {
+      "<leader>fe",
+      function()
+        Snacks.picker.files({
+          cwd = vim.fn.expand("~/.sshfs/docker"),
+        })
+      end,
+      desc = "SSHFS: Browse docker",
+    },
+  },
+  opts = {
+    ui = {
+      picker = "snacks",
+    },
+  },
 }

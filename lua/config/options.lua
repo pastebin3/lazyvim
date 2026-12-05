@@ -5,3 +5,4 @@
 -- vim.g.lazyvim_picker = "fzf"
 -- remove hightlight the whole line when moving cursor
 vim.o.cursorline = false
+-- Disable treesitter for markdown to let render-markdown work
